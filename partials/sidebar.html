@@ -1,0 +1,177 @@
+<aside class="sidebar-detached w-72 flex flex-col h-full z-40 rounded-3xl transition-all duration-300 ease-in-out relative" id="sidebar">
+<div class="p-4 flex flex-col h-full">
+<div class="mb-3 flex items-center gap-4">
+<div class="flex flex-col items-center gap-1 text-center flex-1">
+<div class="brand-logo-3d">
+<span class="material-symbols-outlined shield-bg">shield</span>
+<span class="material-symbols-outlined main-icon">account_balance</span>
+<div class="absolute -bottom-1 -right-1 z-30 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">trending_up</span>
+</div>
+</div>
+<div class="mt-1">
+<h1 id="sidebar-company-name" class="font-arabic text-xl font-black text-white leading-tight tracking-wide drop-shadow-md">نظام التميز</h1>
+<!-- <p class="font-arabic text-[10px] text-royal-sky font-bold uppercase tracking-widest mt-1 opacity-80">للإدارة الذكية والأقساط</p> -->
+</div>
+</div>
+</div>
+<!-- <button class="hamburger-3d group absolute right-[-24px] top-1/2 transform -translate-y-1/2 rounded-full w-12 h-12 border-2 border-white/20" onclick="toggleSidebar()" title="Toggle Sidebar">زر القائمة الجانبية -->
+<span class="w-6"></span>
+<span class="w-4 group-hover:w-6"></span>
+<span class="w-5 group-hover:w-6"></span>
+</button>
+<nav class="w-full flex-1 flex flex-col gap-4 overflow-y-auto no-scrollbar py-1">
+<a class="nav-btn-3d btn-blue group" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-bold font-arabic">لوحة التحكم</span>
+</a>
+<button class="nav-btn-3d btn-
+ group w-full text-left" onclick="toggleManagersSubmenu()">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-sm font-bold font-arabic">المدراء</span>
+<span class="material-symbols-outlined ml-auto">expand_more</span>
+</button>
+<div id="managers-submenu" class="hidden ml-4 flex flex-col gap-2">
+<a class="nav-btn-3d btn-green group" href="managers.html">
+<span class="material-symbols-outlined">badge</span>
+<span class="text-sm font-bold font-arabic">المدراء</span>
+</a>
+<a class="nav-btn-3d btn-green group" href="create_manager.html">
+<span class="material-symbols-outlined">person_add</span>
+<span class="text-sm font-bold font-arabic">إنشاء مدير</span>
+</a>
+<a class="nav-btn-3d btn-green group" href="permissions_groups.html">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-bold font-arabic">مجموعات الصلاحيات</span>
+</a>
+<a class="nav-btn-3d btn-green group" href="create_group.html">
+<span class="material-symbols-outlined">group_add</span>
+<span class="text-sm font-bold font-arabic">إنشاء مجموعة جديدة</span>
+</a>
+</div>
+<button class="nav-btn-3d btn-purple group w-full text-left" onclick="toggleCustomersSubmenu()">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-bold font-arabic">الزبائن</span>
+<span class="material-symbols-outlined ml-auto">expand_more</span>
+</button>
+<div id="customers-submenu" class="hidden ml-4 flex flex-col gap-2">
+<a class="nav-btn-3d btn-purple group" href="customers.html">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-bold font-arabic">الزبائن</span>
+</a>
+<a class="nav-btn-3d btn-purple group" href="add_customer.html">
+<span class="material-symbols-outlined">person_add</span>
+<span class="text-sm font-bold font-arabic">إضافة زبون جديد</span>
+</a>
+</div>
+<button class="nav-btn-3d btn-amber group w-full text-left" onclick="toggleInstallmentsSubmenu()">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-bold font-arabic">الأقساط</span>
+<span class="material-symbols-outlined ml-auto">expand_more</span>
+</button>
+<div id="installments-submenu" class="hidden ml-4 flex flex-col gap-2">
+<a class="nav-btn-3d btn-amber group" href="add_installment.html">
+<span class="material-symbols-outlined">add</span>
+<span class="text-sm font-bold font-arabic">إضافة قسط جديد</span>
+</a>
+<a class="nav-btn-3d btn-amber group" href="installments.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-bold font-arabic">الأقساط</span>
+</a>
+<a class="nav-btn-3d btn-amber group" href="incomplete_installments.html">
+<span class="material-symbols-outlined">hourglass_empty</span>
+<span class="text-sm font-bold font-arabic">الأقساط الغير مكتملة</span>
+</a>
+<a class="nav-btn-3d btn-amber group" href="due_today_installments.html">
+<span class="material-symbols-outlined">priority_high</span>
+<span class="text-sm font-bold font-arabic">الأقساط المستحقة اليوم</span>
+</a>
+</div>
+<button class="nav-btn-3d btn-lime group w-full text-left" onclick="toggleSalesSubmenu()">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-sm font-bold font-arabic">المبيعات</span>
+<span class="material-symbols-outlined ml-auto">expand_more</span>
+</button>
+<div id="sales-submenu" class="hidden ml-4 flex flex-col gap-2">
+<a class="nav-btn-3d btn-lime group" href="sales.html">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-sm font-bold font-arabic">المبيعات</span>
+</a>
+<a class="nav-btn-3d btn-lime group" href="add_sale.html">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span class="text-sm font-bold font-arabic">إضافة بيع جديد</span>
+</a>
+</div>
+<a class="nav-btn-3d btn-amber group" href="archive.html">
+<span class="material-symbols-outlined">archive</span>
+<span class="text-sm font-bold font-arabic">الأرشيف</span>
+</a>
+<button class="nav-btn-3d btn-cyan group w-full text-left" onclick="toggleReportsSubmenu()">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-bold font-arabic">التقارير</span>
+<span class="material-symbols-outlined ml-auto">expand_more</span>
+</button>
+<div id="reports-submenu" class="hidden ml-4 flex flex-col gap-2">
+<a class="nav-btn-3d btn-cyan group" href="monthly_payments_report.html">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-sm font-bold font-arabic">تقرير التسديدات الشهرية</span>
+</a>
+<a class="nav-btn-3d btn-cyan group" href="daily_payments_report.html">
+<span class="material-symbols-outlined">today</span>
+<span class="text-sm font-bold font-arabic">تقرير التسديدات اليومية</span>
+</a>
+<a class="nav-btn-3d btn-cyan group" href="monthly_sales_report.html">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-bold font-arabic">تقرير مبيعات شهري</span>
+</a>
+<a class="nav-btn-3d btn-cyan group" href="daily_sales_report.html">
+<span class="material-symbols-outlined">show_chart</span>
+<span class="text-sm font-bold font-arabic">تقرير مبيعات يومي</span>
+</a>
+<a class="nav-btn-3d btn-cyan group" href="monthly_dues_report.html">
+<span class="material-symbols-outlined">pending</span>
+<span class="text-sm font-bold font-arabic">تقرير المستحقات الشهري</span>
+</a>
+<a class="nav-btn-3d btn-cyan group" href="daily_dues_report.html">
+<span class="material-symbols-outlined">schedule</span>
+<span class="text-sm font-bold font-arabic">تقرير المستحقات اليومي</span>
+</a>
+</div>
+<div class="mt-auto pt-10 flex flex-col gap-4 w-full">
+<a class="nav-btn-3d btn-magenta group" href="backup.html">
+<span class="material-symbols-outlined">backup</span>
+<span class="text-sm font-bold font-arabic">نسخ احتياطي</span>
+</a>
+<a class="nav-btn-3d btn-teal group" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-bold font-arabic">الإعدادات</span>
+</a>
+<a class="nav-btn-3d btn-red group" href="#" onclick="logout()">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-bold font-arabic">تسجيل خروج</span>
+</a>
+</div>
+</nav>
+</div>
+</aside>
+<script>
+let currentSidebarCompanyName = '';
+
+function updateSidebar() {
+    const companyName = localStorage.getItem('companyName') || 'نظام التميز';
+
+    if (companyName !== currentSidebarCompanyName) {
+        document.getElementById('sidebar-company-name').textContent = companyName;
+        currentSidebarCompanyName = companyName;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateSidebar();
+    // Check for updates every second
+    setInterval(updateSidebar, 1000);
+});
+
+// Listen for settings update event (for same page updates)
+window.addEventListener('settingsUpdated', updateSidebar);
+</script>

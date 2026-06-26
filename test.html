@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Test - NetTower Pro</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#009dff",
+                        "royal-sky": "#009dff",
+                        "background-light": "#f1f2f4",
+                        "background-dark": "#05070a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "arabic": ["Noto Kufi Arabic", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "3xl": "2.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        @layer components {
+            .glass-premium {
+                position: relative;
+                overflow: hidden;
+                backdrop-filter: blur(40px);
+                transition: all 0.5s ease;
+                border: 1.5px solid rgba(255, 255, 255, 0.1);
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+                box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.1), 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+            }
+            .glass-premium:hover {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+                transform: translateY(-5px);
+            }
+            .inner-glow-card {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: radial-gradient(circle at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
+            }
+            .metric-icon-box {
+                width: 80px;
+                height: 80px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 16px;
+                position: relative;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+                box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 10px 20px -5px rgba(0,0,0,0.3);
+            }
+            .brand-logo-3d {
+                position: relative;
+                width: 64px;
+                height: 64px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                perspective: 1000px;
+            }
+            .brand-logo-3d .main-icon {
+                font-size: 48px;
+                position: absolute;
+                z-index: 20;
+                filter: drop-shadow(0 0 15px rgba(0, 157, 255, 0.6));
+                background: linear-gradient(135deg, #fff 30%, #009dff 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+            .brand-logo-3d .shield-bg {
+                position: absolute;
+                font-size: 48px;
+                opacity: 0.3;
+                filter: blur(1px);
+                transform: rotate(12deg) scale(1.1);
+                color: rgba(0, 157, 255, 0.4);
+            }
+            .nav-btn-3d {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                padding: 14px 20px;
+                border-radius: 16px;
+                transition: all 0.3s ease;
+                position: relative;
+                border: 1px solid;
+                box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3), inset 1px 1px 1px rgba(255, 255, 255, 0.1);
+            }
+            .nav-btn-3d:hover {
+                transform: translateX(-4px) translateY(-2px);
+                box-shadow: 6px 8px 15px rgba(0, 0, 0, 0.4);
+            }
+            .nav-btn-3d:active {
+                transform: translateY(1px);
+                box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+            }
+            .btn-blue { background: linear-gradient(145deg, rgba(0, 157, 255, 0.2), rgba(0, 157, 255, 0.05)); border-color: rgba(0, 157, 255, 0.3); color: #60c5ff; }
+            .btn-green { background: linear-gradient(145deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05)); border-color: rgba(34, 197, 94, 0.3); color: #86efac; }
+            .btn-purple { background: linear-gradient(145deg, rgba(168, 85, 247, 0.15), rgba(168, 85, 247, 0.05)); border-color: rgba(168, 85, 247, 0.3); color: #d8b4fe; }
+            .btn-amber { background: linear-gradient(145deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05)); border-color: rgba(245, 158, 11, 0.3); color: #fcd34d; }
+            .btn-teal { background: linear-gradient(145deg, rgba(20, 184, 166, 0.15), rgba(20, 184, 166, 0.05)); border-color: rgba(20, 184, 166, 0.3); color: #5eead4; }
+            .btn-red { background: linear-gradient(145deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05)); border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
+            .btn-lime { background: linear-gradient(145deg, rgba(132, 204, 22, 0.15), rgba(132, 204, 22, 0.05)); border-color: rgba(132, 204, 22, 0.3); color: #bef264; }
+            .btn-magenta { background: linear-gradient(145deg, rgba(236, 72, 153, 0.15), rgba(236, 72, 153, 0.05)); border-color: rgba(236, 72, 153, 0.3); color: #f9a8d4; }
+            .btn-cyan { background: linear-gradient(145deg, rgba(6, 182, 212, 0.15), rgba(6, 182, 212, 0.05)); border-color: rgba(6, 182, 212, 0.3); color: #67e8f9; }
+            .card-accent-blue { border-color: rgba(0, 157, 255, 0.6); box-shadow: 0 0 20px rgba(0, 157, 255, 0.15); }
+            .card-accent-green { border-color: rgba(34, 197, 94, 0.6); box-shadow: 0 0 20px rgba(34, 197, 94, 0.15); }
+            .card-accent-amber { border-color: rgba(245, 158, 11, 0.6); box-shadow: 0 0 20px rgba(245, 158, 11, 0.15); }
+            .card-accent-red { border-color: rgba(239, 68, 68, 0.6); box-shadow: 0 0 20px rgba(239, 68, 68, 0.15); }
+            .card-accent-teal { border-color: rgba(20, 184, 166, 0.6); box-shadow: 0 0 20px rgba(20, 184, 166, 0.15); }
+            .card-accent-purple { border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 20px rgba(168, 85, 247, 0.15); }
+            .card-accent-lime { border-color: rgba(132, 204, 22, 0.6); box-shadow: 0 0 20px rgba(132, 204, 22, 0.15); }
+            .card-accent-magenta { border-color: rgba(236, 72, 153, 0.6); box-shadow: 0 0 20px rgba(236, 72, 153, 0.15); }
+            .card-accent-cyan { border-color: rgba(6, 182, 212, 0.6); box-shadow: 0 0 20px rgba(6, 182, 212, 0.15); }
+            
+            /* Dark Mode - Card gradients */
+            .glass-premium:nth-child(1) { border-color: rgba(59, 130, 246, 0.5) !important; background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(37, 99, 235, 0.15) 50%, rgba(29, 78, 216, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(59, 130, 246, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .glass-premium:nth-child(2) { border-color: rgba(34, 197, 94, 0.5) !important; background: linear-gradient(135deg, rgba(34, 197, 94, 0.25) 0%, rgba(21, 128, 61, 0.15) 50%, rgba(20, 83, 45, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(34, 197, 94, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .glass-premium:nth-child(3) { border-color: rgba(239, 68, 68, 0.5) !important; background: linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(220, 38, 38, 0.15) 50%, rgba(153, 27, 27, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(239, 68, 68, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .glass-premium:nth-child(4) { border-color: rgba(245, 158, 11, 0.5) !important; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(202, 138, 4, 0.15) 50%, rgba(161, 98, 7, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(245, 158, 11, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .glass-premium:nth-child(5) { border-color: rgba(239, 68, 68, 0.5) !important; background: linear-gradient(135deg, rgba(239, 68, 68, 0.25) 0%, rgba(220, 38, 38, 0.15) 50%, rgba(153, 27, 27, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(239, 68, 68, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .glass-premium:nth-child(6) { border-color: rgba(34, 197, 94, 0.5) !important; background: linear-gradient(135deg, rgba(34, 197, 94, 0.25) 0%, rgba(21, 128, 61, 0.15) 50%, rgba(20, 83, 45, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(34, 197, 94, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .glass-premium:nth-child(7) { border-color: rgba(245, 158, 11, 0.5) !important; background: linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(202, 138, 4, 0.15) 50%, rgba(161, 98, 7, 0.1) 100%) !important; box-shadow: 0 0 30px rgba(245, 158, 11, 0.2) !important; backdrop-filter: blur(10px) !important; }
+            .high-end-3d-icon {
+                font-size: 48px;
+                user-select: none;
+                font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 100, 'opsz' 48;
+                filter: drop-shadow(0 8px 12px rgba(0,0,0,0.6));
+            }
+            .sidebar-detached {
+                background: linear-gradient(165deg, rgba(0, 157, 255, 0.22) 0%, rgba(0, 40, 80, 0.1) 100%);
+                backdrop-filter: blur(50px) saturate(180%);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15), 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+            }
+            .hamburger-3d {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 6px;
+                width: 44px;
+                height: 44px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+                box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3), -1px -1px 2px rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .hamburger-3d:hover {
+                transform: scale(1.05);
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            }
+            .hamburger-3d span {
+                height: 2px;
+                border-radius: 1px;
+                background-color: white;
+                transition: all 0.3s ease;
+            }
+            .active-link {
+                border: 2px solid white !important;
+                background-color: rgba(255, 255, 255, 0.1) !important;
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.3) !important;
+            }
+            .nav-btn-3d.active-submenu {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border-color: rgba(255, 255, 255, 0.5) !important;
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.3) !important;
+            }
+            .nav-btn-3d.active-submenu span {
+                color: #000000 !important;
+            }
+            .light-mode-icon { display: none; }
+        }
+        body {
+            background: radial-gradient(circle at 50% -20%, #0a1b33 0%, #05070a 100%);
+        }
+        .hidden { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Light mode */
+        html.light-mode { background: radial-gradient(circle at 50% -20%, #f0f9ff 0%, #e0f2fe 100%) !important; }
+        html.light-mode body { background: radial-gradient(circle at 50% -20%, #f0f9ff 0%, #e0f2fe 100%); }
+        html.light-mode main { background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,248,255,0.9) 100%) !important; border-color: rgba(59, 130, 246, 0.2) !important; }
+        html.light-mode header { background: rgba(240,245,250,0.8) !important; border-color: rgba(59, 130, 246, 0.15) !important; }
+        html.light-mode header button { background: rgba(59, 130, 246, 0.08) !important; border-color: rgba(59, 130, 246, 0.2) !important; color: #1e293b !important; }
+        html.light-mode header span { color: #1e293b !important; }
+        html.light-mode .sidebar-detached { background: linear-gradient(165deg, rgba(219, 234, 254, 0.8) 0%, rgba(240, 249, 255, 0.7) 100%) !important; border-color: rgba(59, 130, 246, 0.25) !important; }
+        html.light-mode .glass-premium { background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(248,251,252,0.75) 100%) !important; border-color: rgba(59, 130, 246, 0.2) !important; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.08), inset 0 1px 1px rgba(59, 130, 246, 0.1) !important; }
+        html.light-mode h1, html.light-mode h2, html.light-mode h3, html.light-mode h4, html.light-mode h5, html.light-mode h6, html.light-mode p { color: #1e293b !important; }
+        html.light-mode .text-white, html.light-mode .text-white\/95 { color: #1e293b !important; }
+        html.light-mode .text-white\/50 { color: rgba(30, 41, 59, 0.6) !important; }
+        html.light-mode .text-white\/40 { color: rgba(30, 41, 59, 0.6) !important; }
+        html.light-mode .text-white\/30 { color: rgba(30, 41, 59, 0.5) !important; }
+        html.light-mode .text-white\/20 { color: rgba(30, 41, 59, 0.4) !important; }
+        html.light-mode .text-white\/10 { color: rgba(30, 41, 59, 0.2) !important; }
+        html.light-mode .nav-btn-3d { background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(241,245,249,0.6)) !important; border-color: rgba(59, 130, 246, 0.2) !important; color: #1e293b !important; box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important; }
+        html.light-mode .nav-btn-3d span { color: inherit !important; }
+        html.light-mode .btn-blue { background: linear-gradient(145deg, rgba(59, 130, 246, 0.1), rgba(96, 165, 250, 0.05)) !important; border-color: rgba(59, 130, 246, 0.25) !important; color: #3b82f6 !important; }
+        html.light-mode .btn-green { background: linear-gradient(145deg, rgba(34, 197, 94, 0.1), rgba(74, 222, 128, 0.05)) !important; border-color: rgba(34, 197, 94, 0.25) !important; color: #22c55e !important; }
+        html.light-mode .btn-purple { background: linear-gradient(145deg, rgba(168, 85, 247, 0.1), rgba(196, 181, 253, 0.05)) !important; border-color: rgba(168, 85, 247, 0.25) !important; color: #a855f7 !important; }
+        html.light-mode .btn-amber { background: linear-gradient(145deg, rgba(245, 158, 11, 0.1), rgba(253, 224, 71, 0.05)) !important; border-color: rgba(245, 158, 11, 0.25) !important; color: #f59e0b !important; }
+        html.light-mode .btn-teal { background: linear-gradient(145deg, rgba(20, 184, 166, 0.1), rgba(94, 234, 212, 0.05)) !important; border-color: rgba(20, 184, 166, 0.25) !important; color: #14b8a6 !important; }
+        html.light-mode .btn-red { background: linear-gradient(145deg, rgba(239, 68, 68, 0.1), rgba(252, 165, 165, 0.05)) !important; border-color: rgba(239, 68, 68, 0.25) !important; color: #ef4444 !important; }
+        html.light-mode .btn-lime { background: linear-gradient(145deg, rgba(132, 204, 22, 0.1), rgba(190, 242, 100, 0.05)) !important; border-color: rgba(132, 204, 22, 0.25) !important; color: #84cc16 !important; }
+        html.light-mode .btn-cyan { background: linear-gradient(145deg, rgba(6, 182, 212, 0.1), rgba(103, 232, 249, 0.05)) !important; border-color: rgba(6, 182, 212, 0.25) !important; color: #06b6d4 !important; }
+        html.light-mode .btn-magenta { background: linear-gradient(145deg, rgba(236, 72, 153, 0.1), rgba(249, 168, 212, 0.05)) !important; border-color: rgba(236, 72, 153, 0.25) !important; color: #ec4899 !important; }
+        html.light-mode .text-blue-400 { color: #3b82f6 !important; }
+        html.light-mode .text-green-400 { color: #22c55e !important; }
+        html.light-mode .text-amber-400 { color: #f59e0b !important; }
+        html.light-mode .text-red-400 { color: #ef4444 !important; }
+        html.light-mode .text-teal-400 { color: #14b8a6 !important; }
+        html.light-mode .text-purple-400 { color: #a855f7 !important; }
+        html.light-mode .text-lime-400 { color: #84cc16 !important; }
+        html.light-mode .text-pink-400 { color: #ec4899 !important; }
+        html.light-mode .text-cyan-400 { color: #06b6d4 !important; }
+        html.light-mode .light-mode-icon { display: none !important; }
+        html.light-mode .dark-mode-icon { display: inline !important; }
+        html.light-mode input { background: rgba(59, 130, 246, 0.05) !important; border-color: rgba(59, 130, 246, 0.2) !important; color: #1e293b !important; }
+        html.light-mode .border-white\/5 { border-color: rgba(59, 130, 246, 0.15) !important; }
+        html.light-mode .border-white\/10 { border-color: rgba(59, 130, 246, 0.2) !important; }
+        html.light-mode .border-t { border-color: rgba(59, 130, 246, 0.15) !important; }
+        html.light-mode .active-link { border: 2px solid #3b82f6 !important; background-color: rgba(59, 130, 246, 0.2) !important; box-shadow: 0 0 10px rgba(59, 130, 246, 0.2) !important; }
+        html.light-mode .nav-btn-3d.active-submenu { background: #000000 !important; color: #ffffff !important; border-color: rgba(0, 0, 0, 0.5) !important; box-shadow: 0 0 15px rgba(0, 0, 0, 0.3) !important; }
+        /* Light mode - Card accent backgrounds */
+        html.light-mode .card-accent-blue { border-color: rgba(59, 130, 246, 0.4) !important; background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.05) 40%, transparent 70%), linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(219, 234, 254, 0.7) 100%) !important; box-shadow: 0 0 40px rgba(59, 130, 246, 0.25), inset 0 0 20px rgba(59, 130, 246, 0.1) !important; }
+        html.light-mode .card-accent-green { border-color: rgba(34, 197, 94, 0.4) !important; background: radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.05) 40%, transparent 70%), linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(220, 252, 231, 0.7) 100%) !important; box-shadow: 0 0 40px rgba(34, 197, 94, 0.25), inset 0 0 20px rgba(34, 197, 94, 0.1) !important; }
+        html.light-mode .card-accent-amber { border-color: rgba(245, 158, 11, 0.4) !important; background: radial-gradient(circle at 30% 30%, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 40%, transparent 70%), linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(254, 243, 199, 0.7) 100%) !important; box-shadow: 0 0 40px rgba(245, 158, 11, 0.25), inset 0 0 20px rgba(245, 158, 11, 0.1) !important; }
+        html.light-mode .card-accent-red { border-color: rgba(239, 68, 68, 0.4) !important; background: radial-gradient(circle at 30% 30%, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 40%, transparent 70%), linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(254, 226, 226, 0.7) 100%) !important; box-shadow: 0 0 40px rgba(239, 68, 68, 0.25), inset 0 0 20px rgba(239, 68, 68, 0.1) !important; }
+        html.light-mode .card-accent-cyan { border-color: rgba(6, 182, 212, 0.4) !important; background: radial-gradient(circle at 30% 30%, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0.05) 40%, transparent 70%), linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(207, 250, 254, 0.7) 100%) !important; box-shadow: 0 0 40px rgba(6, 182, 212, 0.25), inset 0 0 20px rgba(6, 182, 212, 0.1) !important; }
+        /* Light mode - Card nth-child gradients */
+        html.light-mode .glass-premium:nth-child(1) { border-color: rgba(59, 130, 246, 0.3) !important; background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(147, 197, 253, 0.2) 50%, rgba(219, 234, 254, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        html.light-mode .glass-premium:nth-child(2) { border-color: rgba(34, 197, 94, 0.3) !important; background: linear-gradient(135deg, rgba(34, 197, 94, 0.3) 0%, rgba(134, 239, 172, 0.2) 50%, rgba(220, 252, 231, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        html.light-mode .glass-premium:nth-child(3) { border-color: rgba(239, 68, 68, 0.3) !important; background: linear-gradient(135deg, rgba(239, 68, 68, 0.3) 0%, rgba(252, 165, 165, 0.2) 50%, rgba(254, 226, 226, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        html.light-mode .glass-premium:nth-child(4) { border-color: rgba(245, 158, 11, 0.3) !important; background: linear-gradient(135deg, rgba(245, 158, 11, 0.3) 0%, rgba(253, 224, 71, 0.2) 50%, rgba(254, 250, 204, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        html.light-mode .glass-premium:nth-child(5) { border-color: rgba(239, 68, 68, 0.3) !important; background: linear-gradient(135deg, rgba(239, 68, 68, 0.3) 0%, rgba(252, 165, 165, 0.2) 50%, rgba(254, 226, 226, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        html.light-mode .glass-premium:nth-child(6) { border-color: rgba(34, 197, 94, 0.3) !important; background: linear-gradient(135deg, rgba(34, 197, 94, 0.3) 0%, rgba(134, 239, 172, 0.2) 50%, rgba(220, 252, 231, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        html.light-mode .glass-premium:nth-child(7) { border-color: rgba(245, 158, 11, 0.3) !important; background: linear-gradient(135deg, rgba(245, 158, 11, 0.3) 0%, rgba(253, 224, 71, 0.2) 50%, rgba(254, 250, 204, 0.15) 100%) !important; box-shadow: none !important; backdrop-filter: blur(10px) !important; }
+        
+        /* Mobile */
+        .mobile-only { display: none; }
+        @media (max-width: 1023px) {
+            .mobile-only { display: flex; }
+            #sidebar {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                width: 288px !important;
+                border-radius: 0 !important;
+                border-left: none !important;
+            }
+            #sidebar.mobile-sidebar-open { transform: translateX(0); }
+            .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; }
+            .sidebar-overlay.active { display: block; }
+            .flex.h-screen { flex-direction: column; }
+            main { margin-right: 0 !important; width: 100% !important; }
+            .grid.grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4 { grid-template-columns: repeat(2, 1fr) !important; }
+            .px-10 { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+            .p-4.gap-5 { padding: 0.75rem !important; gap: 0.75rem !important; }
+            h2.text-4xl { font-size: 1.5rem !important; }
+            .glass-premium.p-8 { padding: 1rem !important; }
+            .mb-12 { margin-bottom: 1.5rem !important; }
+            .gap-6 { gap: 0.75rem !important; }
+            .h-48 { height: 10rem !important; }
+            .p-6.rounded-3xl { padding: 0.75rem !important; }
+            .metric-icon-box { width: 48px !important; height: 48px !important; }
+            .high-end-3d-icon { font-size: 28px !important; }
+            .text-3xl.font-black { font-size: 1.25rem !important; }
+            header .px-8 { padding-left: 1rem !important; padding-right: 1rem !important; }
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-white min-h-screen overflow-hidden">
+<div class="flex h-screen p-4 gap-5 overflow-hidden">
+    <div id="sidebar" class="sidebar-detached rounded-3xl p-4 flex flex-col h-full w-[288px] shrink-0 overflow-y-auto no-scrollbar relative" style="width:288px">
+        <button onclick="toggleMobileSidebar()" class="mobile-only absolute left-3 top-3 w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 hover:bg-white/20 transition-colors z-10">
+            <span class="material-symbols-outlined text-white/70 text-lg">close</span>
+        </button>
+        <div class="flex items-center gap-3 mb-8 px-2 mt-1">
+            <div class="brand-logo-3d">
+                <span class="material-symbols-outlined shield-bg">settings_ethernet</span>
+                <span class="material-symbols-outlined main-icon">signal_cellular_alt</span>
+            </div>
+            <h1 class="text-xl font-black font-display text-white tracking-tight">
+                <span class="text-royal-sky">Net</span>
+                <span class="text-white/80">Tower</span>
+            </h1>
+        </div>
+        <div class="flex flex-col gap-1.5 flex-1">
+            <a href="#" class="nav-btn-3d btn-cyan active-link active-submenu"><span class="material-symbols-outlined text-cyan-400 text-2xl">dashboard</span><span class="text-sm font-arabic font-bold">لوحة التحكم</span></a>
+            <a href="#" class="nav-btn-3d btn-blue"><span class="material-symbols-outlined text-blue-400 text-2xl">people</span><span class="text-sm font-arabic font-bold">المشتركون</span></a>
+            <a href="#" class="nav-btn-3d btn-green"><span class="material-symbols-outlined text-green-400 text-2xl">chat</span><span class="text-sm font-arabic font-bold">واتساب</span></a>
+            <a href="#" class="nav-btn-3d btn-amber"><span class="material-symbols-outlined text-amber-400 text-2xl">account_balance_wallet</span><span class="text-sm font-arabic font-bold">الصندوق المالي</span></a>
+            <a href="#" class="nav-btn-3d btn-purple"><span class="material-symbols-outlined text-purple-400 text-2xl">assessment</span><span class="text-sm font-arabic font-bold">التقارير</span></a>
+            <a href="#" class="nav-btn-3d btn-teal"><span class="material-symbols-outlined text-teal-400 text-2xl">archive</span><span class="text-sm font-arabic font-bold">الأرشيف</span></a>
+            <a href="#" class="nav-btn-3d btn-magenta"><span class="material-symbols-outlined text-pink-400 text-2xl">settings</span><span class="text-sm font-arabic font-bold">الإعدادات</span></a>
+        </div>
+        <div class="mt-auto pt-4 border-t border-white/10">
+            <button onclick="logout()" class="nav-btn-3d w-full btn-red">
+                <span class="material-symbols-outlined text-red-400 text-2xl">logout</span>
+                <span class="text-sm font-arabic font-bold">تسجيل الخروج</span>
+            </button>
+        </div>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleMobileSidebar()"></div>
+
+    <main class="flex-1 flex flex-col relative overflow-y-auto no-scrollbar rounded-3xl bg-white/[0.01] border border-white/5">
+        <header class="flex items-center justify-between px-8 py-4 bg-white/[0.02] border-b border-white/5 shrink-0">
+            <div class="flex items-center gap-4">
+                <button class="hamburger-3d mobile-only" onclick="toggleMobileSidebar()">
+                    <span class="block w-5"></span>
+                    <span class="block w-5"></span>
+                    <span class="block w-5"></span>
+                </button>
+                <div class="flex items-center gap-2 text-white/40">
+                    <span class="material-symbols-outlined text-lg">signal_cellular_alt</span>
+                    <span class="text-xs font-arabic font-bold">Test Page</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleDarkMode()" class="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined dark-mode-icon text-white/70 hidden">dark_mode</span>
+                    <span class="material-symbols-outlined light-mode-icon text-white/70">light_mode</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="px-10 py-10">
+            <div class="mb-12 font-arabic">
+                <h2 class="text-4xl font-black tracking-tight text-white/95">لوحة التحكم</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-12">
+                <div class="glass-premium card-accent-blue p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-blue-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-blue-400">people</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">إجمالي المشتركين</p>
+                        <p class="text-3xl font-black text-white font-display">128</p>
+                    </div>
+                </div>
+                <div class="glass-premium card-accent-green p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-green-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-green-400">wifi</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">مشتركين فعالين</p>
+                        <p class="text-3xl font-black text-white font-display">94</p>
+                    </div>
+                </div>
+                <div class="glass-premium card-accent-red p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-red-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-red-400">block</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">اشتراكات منتهية</p>
+                        <p class="text-3xl font-black text-white font-display">18</p>
+                    </div>
+                </div>
+                <div class="glass-premium card-accent-amber p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-amber-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-amber-400">person_off</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">غير مفعلين</p>
+                        <p class="text-3xl font-black text-white font-display">16</p>
+                    </div>
+                </div>
+                <div class="glass-premium card-accent-red p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-red-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-red-400">payments</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">الديون المستحقة</p>
+                        <p class="text-3xl font-black text-white font-display">$1,250</p>
+                    </div>
+                </div>
+                <div class="glass-premium card-accent-green p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-green-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-green-400">account_balance_wallet</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">الرصيد الحالي</p>
+                        <p class="text-3xl font-black text-white font-display">$4,580</p>
+                    </div>
+                </div>
+                <div class="glass-premium card-accent-amber p-6 rounded-3xl group flex flex-col items-center justify-center text-center h-48 lg:col-span-2">
+                    <div class="inner-glow-card"></div>
+                    <div class="metric-icon-box shadow-amber-500/30 shrink-0">
+                        <span class="material-symbols-outlined high-end-3d-icon text-amber-400">hourglass_bottom</span>
+                    </div>
+                    <div class="z-10 mt-3">
+                        <p class="text-white/50 text-xs font-bold font-arabic">اشتراكات تنتهي قريباً</p>
+                        <p class="text-3xl font-black text-white font-display">7</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-premium card-accent-cyan rounded-3xl p-8 overflow-hidden">
+                <div class="inner-glow-card"></div>
+                <div class="z-10 relative">
+                    <h3 class="text-2xl font-bold text-white font-arabic mb-4">✅ هذه صفحة اختبار</h3>
+                    <p class="text-white/60 font-arabic">جميع العناصر تعمل: السايدبار، الكارتات، الوضع الليلي/النهاري، والجوال.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed top-[-15%] right-[-15%] w-[900px] h-[900px] bg-royal-sky/15 rounded-full blur-[300px] -z-10 pointer-events-none"></div>
+        <div class="fixed bottom-[-15%] left-[-15%] w-[900px] h-[900px] bg-purple-600/10 rounded-full blur-[300px] -z-10 pointer-events-none"></div>
+    </main>
+</div>
+
+<script>
+    if (localStorage.getItem('darkMode') === 'false') {
+        document.documentElement.classList.add('light-mode');
+    }
+    function toggleDarkMode() {
+        var html = document.documentElement;
+        html.classList.toggle('light-mode');
+        localStorage.setItem('darkMode', !html.classList.contains('light-mode') ? 'true' : 'false');
+        updateDarkModeIcon();
+    }
+    function updateDarkModeIcon() {
+        var darkIcon = document.querySelector('.dark-mode-icon');
+        var lightIcon = document.querySelector('.light-mode-icon');
+        var html = document.documentElement;
+        if (html.classList.contains('light-mode')) {
+            if (darkIcon) darkIcon.classList.remove('hidden');
+            if (lightIcon) lightIcon.classList.add('hidden');
+        } else {
+            if (darkIcon) darkIcon.classList.add('hidden');
+            if (lightIcon) lightIcon.classList.remove('hidden');
+        }
+    }
+    setTimeout(updateDarkModeIcon, 50);
+    function toggleMobileSidebar() {
+        var sidebar = document.getElementById('sidebar');
+        var overlay = document.getElementById('sidebarOverlay');
+        if (sidebar) {
+            var isOpen = sidebar.classList.toggle('mobile-sidebar-open');
+            if (overlay) overlay.classList.toggle('active', isOpen);
+        }
+    }
+    function logout() {
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

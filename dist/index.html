@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ضمان - لإدارة الأقساط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: { extend: { colors: { primary: "#009dff", "royal-sky": "#009dff", "background-light": "#f1f2f4", "background-dark": "#05070a" }, fontFamily: { display: ["Manrope", "sans-serif"], arabic: ["Noto Kufi Arabic", "sans-serif"] } } }
+    }
+  </script>
+  <style>
+    body { background: radial-gradient(circle at 50% -20%, #0a1b33 0%, #05070a 100%); min-height: 100vh; font-family: 'Manrope', 'Noto Kufi Arabic', sans-serif; }
+    .glass-premium { background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(32px); border: 1.5px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 2px rgba(255,255,255,0.1), 0 20px 40px -10px rgba(0,0,0,0.5); }
+    .brand-logo-3d { perspective: 1000px; }
+    .brand-logo-3d .main-icon { filter: drop-shadow(0 0 15px rgba(0,157,255,0.6)); background: linear-gradient(135deg, #fff 30%, #009dff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DFEy3pU2.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BTyzovQb.css">
+</head>
+<body>
+  <div id="app" class="min-h-screen flex items-center justify-center p-4">
+    <div class="glass-premium p-8 rounded-3xl w-full max-w-md text-center">
+      <div class="brand-logo-3d mx-auto mb-4" style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+        <span class="material-symbols-outlined" style="font-size:64px;color:rgba(0,157,255,0.4);position:absolute;">verified</span>
+        <span class="material-symbols-outlined main-icon" style="font-size:56px;position:relative;z-index:2;">shield</span>
+      </div>
+      <h1 class="text-3xl font-black text-white font-arabic mb-2">ضمان</h1>
+      <p class="text-white/40 mb-8 font-arabic">لإدارة الأقساط</p>
+
+      <div id="login-buttons" class="space-y-4">
+        <a id="login-btn" href="login.html" class="block w-full py-3 rounded-2xl bg-royal-sky/20 border border-royal-sky/30 text-royal-sky font-bold hover:bg-royal-sky/30 transition-all font-arabic">
+          تسجيل الدخول
+        </a>
+        <p class="text-white/30 text-xs font-arabic">
+          أو شغّل <code class="text-royal-sky">npm run dev</code> ثم افتح <code class="text-royal-sky">http://localhost:5501</code>
+        </p>
+      </div>
+
+      <div id="redirect-message" class="hidden">
+        <p class="text-white/50 font-arabic">جاري تحميل النظام...</p>
+        <div class="mt-4 w-8 h-8 border-2 border-royal-sky/50 border-t-transparent rounded-full animate-spin mx-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol !== 'file:') {
+      // HTTP → Vue mounts and replaces #app automatically
+      document.getElementById('login-buttons').classList.add('hidden');
+      document.getElementById('redirect-message').classList.remove('hidden');
+    } else {
+      // file:// → show appropriate message based on login status
+      if (localStorage.getItem('loggedIn') === 'true') {
+        document.getElementById('login-btn').textContent = 'فتح النظام';
+        document.getElementById('login-btn').href = 'login.html';
+        document.getElementById('login-btn').onclick = function() { sessionStorage.setItem('from_landing', 'true'); };
+        document.querySelector('#login-buttons p').textContent = 'أنت مسجل الدخول. اضغط لفتح النظام.';
+      }
+    }
+  </script>
+</body>
+</html>

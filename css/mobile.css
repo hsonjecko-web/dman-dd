@@ -1,0 +1,108 @@
+/* Mobile Responsive Styles */
+.mobile-only { display: none; }
+
+@media (max-width: 1023px) {
+    .mobile-only { display: flex; }
+    
+    /* Sidebar on mobile - same gradient & colors as desktop */
+    #sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        width: 288px !important;
+        border-radius: 0 !important;
+        border-left: none !important;
+    }
+    #sidebar.mobile-sidebar-open {
+        transform: translateX(0);
+    }
+    /* Dark overlay when sidebar is open */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+    }
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .flex.h-screen {
+        flex-direction: column;
+    }
+
+    main {
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+
+    .grid.grid-cols-2.md\:grid-cols-3.lg\:grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .grid-cols-1.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    .px-10 {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+
+    .p-4.gap-5 {
+        padding: 0.75rem !important;
+        gap: 0.75rem !important;
+    }
+
+    h2.text-4xl {
+        font-size: 1.5rem !important;
+    }
+
+    .glass-premium.p-8 {
+        padding: 1rem !important;
+    }
+
+    .mb-12 {
+        margin-bottom: 1.5rem !important;
+    }
+
+    .gap-6 {
+        gap: 0.75rem !important;
+    }
+
+    .h-48 {
+        height: 10rem !important;
+    }
+
+    /* Adjust metric cards for mobile */
+    .p-6.rounded-3xl {
+        padding: 0.75rem !important;
+    }
+    
+    .metric-icon-box {
+        width: 48px !important;
+        height: 48px !important;
+    }
+    
+    .high-end-3d-icon {
+        font-size: 28px !important;
+    }
+    
+    .text-3xl.font-black {
+        font-size: 1.25rem !important;
+    }
+
+    .text-2xl.font-black {
+        font-size: 1rem !important;
+    }
+
+    header .px-8 {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}

@@ -1,0 +1,65 @@
+<header class="flex items-center justify-between px-10 py-6 sticky top-0 z-40 backdrop-blur-xl bg-background-dark/30 border-b border-white/5">
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-royal-sky transition-colors">search</span>
+<input class="bg-white/5 border border-white/10 rounded-2xl pr-12 pl-4 py-3 w-80 text-sm focus:ring-1 focus:ring-royal-sky/50 focus:border-royal-sky/50 transition-all text-white placeholder-white/20 font-arabic" placeholder="البحث في النظام..." type="text"/>
+</div>
+</div>
+<div class="flex-1 text-center">
+<h1 id="company-name-header" class="text-xl font-bold text-white font-arabic">نظام التميز</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center bg-white/5 p-1 rounded-xl border border-white/5 font-arabic">
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold bg-royal-sky/20 text-royal-sky border border-royal-sky/30">العربية</button>
+<button class="px-4 py-1.5 rounded-lg text-xs font-medium text-white/30 hover:text-white transition-colors">EN</button>
+</div>
+<button onclick="toggleDarkMode()" class="flex items-center justify-center size-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 hover:border-royal-sky/30 transition-all duration-300 group" title="تبديل الوضع الليلي/النهاري">
+<span class="material-symbols-outlined text-white group-hover:text-royal-sky transition-colors dark-mode-icon">light_mode</span>
+<span class="material-symbols-outlined text-white group-hover:text-royal-sky transition-colors light-mode-icon hidden">dark_mode</span>
+</button>
+<div class="flex items-center gap-4">
+<div class="text-right font-arabic">
+<p id="manager-name-display" class="text-xs font-bold text-white"> الحسن الساعدي</p>
+<p class="text-[10px] text-white/40 font-medium">مدير النظام</p>
+</div>
+<div class="size-12 rounded-2xl border border-royal-sky/30 p-0.5 bg-gradient-to-br from-royal-sky/30 to-transparent shadow-lg shadow-royal-sky/10">
+<div id="manager-image-display" class="w-full h-full rounded-[14px] bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBGVlliZSspIl18MuV1AoN-X8rQp0uS4iMx6uOmFkUFDPhDVUb-rIW_nIDgbIBNhY0N6XVzbhQWb-6WF38B8Nfa5p9XUMWpDrlmIDlY2VPelCaosL6QLHefHPYB-GWaZd9MxLydTeRkxoA0UvYylhFJxMH6XLxcI2a4lGBzkWZjuB-Z0ywYkperYA8V9wc6_st4oGvPLYHXF6Um2tSzaDm-QLOwfybCAjCkyGF8Erx-AWm9_OwYmQHyNpBU6TKGFncotyR_WxbOQ3o')"></div>
+</div>
+</div>
+</div>
+</header>
+<script>
+let currentManagerName = '';
+let currentManagerImage = '';
+let currentCompanyName = '';
+
+function updateHeader() {
+    const managerName = localStorage.getItem('managerName') || 'الحسن الساعدي';
+    const managerImage = localStorage.getItem('managerImage') || 'https://lh3.googleusercontent.com/aida-public/AB6AXuBGVlliZSspIl18MuV1AoN-X8rQp0uS4iMx6uOmFkUFDPhDVUb-rIW_nIDgbIBNhY0N6XVzbhQWb-6WF38B8Nfa5p9XUMWpDrlmIDlY2VPelCaosL6QLHefHPYB-GWaZd9MxLydTeRkxoA0UvYylhFJxMH6XLxcI2a4lGBzkWZjuB-Z0ywYkperYA8V9wc6_st4oGvPLYHXF6Um2tSzaDm-QLOwfybCAjCkyGF8Erx-AWm9_OwYmQHyNpBU6TKGFncotyR_WxbOQ3o';
+    const companyName = localStorage.getItem('companyName') || 'نظام التميز';
+
+    if (managerName !== currentManagerName) {
+        document.getElementById('manager-name-display').textContent = managerName;
+        currentManagerName = managerName;
+    }
+
+    if (managerImage !== currentManagerImage) {
+        document.getElementById('manager-image-display').style.backgroundImage = `url('${managerImage}')`;
+        currentManagerImage = managerImage;
+    }
+
+    if (companyName !== currentCompanyName) {
+        document.getElementById('company-name-header').textContent = companyName;
+        currentCompanyName = companyName;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateHeader();
+    // Check for updates every second
+    setInterval(updateHeader, 1000);
+});
+
+// Listen for settings update event (for same page updates)
+window.addEventListener('settingsUpdated', updateHeader);
+</script>
